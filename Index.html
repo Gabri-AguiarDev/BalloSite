@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BALLO — Arquitetura Essencial</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GSAP Para Animações -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- FIREBASE SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- PRELOADER ESTILO BENCA -->
+  <div id="preloader">
+    <div class="preloader-logo" id="pl-logo">BALLO</div>
+  </div>
+
+  <!-- CURSOR FLUTUANTE -->
+  <div id="custom-cursor">ABRIR</div>
+
+  <!-- HEADER -->
+  <header id="main-header">
+    <div class="logo" onclick="window.scrollTo(0,0)">BALLO</div>
+    <nav>
+      <a href="#projetos" class="active">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <button class="btn-admin nav-link" onclick="openLogin()">Painel Admin</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-tag" id="hero-tag">Belo Horizonte, Brasil — Est. 2026</p>
+    <h1 class="hero-title" id="hero-title">Arquitetura essencial.<br>Espaços para viver.</h1>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="ticker-wrapper">
+    <div class="ticker-content">
+      <span class="ticker-item">BALLO ARQUITETURA — BELO HORIZONTE — BRASIL — EST. 2026 — ARQUITETURA CONTEMPORÂNEA —</span>
+      <span class="ticker-item">BALLO ARQUITETURA — BELO HORIZONTE — BRASIL — EST. 2026 — ARQUITETURA CONTEMPORÂNEA —</span>
+      <span class="ticker-item">BALLO ARQUITETURA — BELO HORIZONTE — BRASIL — EST. 2026 — ARQUITETURA CONTEMPORÂNEA —</span>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 001 — ESCRITÓRIO -->
+  <div class="office-section">
+    <div class="office-grid">
+      <div class="section-tag">001 — ESCRITÓRIO</div>
+      <div class="office-statement">
+        Projetamos residências, espaços comerciais e interiores com a mesma convicção: menos é mais preciso.
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 002 — PROJETOS -->
+  <section id="projetos">
+    <div class="section-header">
+      <div>
+        <span class="section-tag">002 — PROJETOS SELECIONADOS</span>
+        <h2 style="font-size:2rem; font-weight:300; margin-top:0.4rem;">Portfólio</h2>
+      </div>
+      <div class="filter-bar" id="dynamic-filters"></div>
+    </div>
+    <div class="projects-grid" id="projects-container"></div>
+  </section>
+
+  <!-- SEÇÃO 003 — MANIFESTO -->
+  <section id="sobre" style="border-top: 1px solid var(--border-color);">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-tag">003 — MANIFESTO</span>
+        <h2>Projetamos a distância exata entre o necessário e o essencial.</h2>
+        <p>Ballo Arquitetura é um escritório fundado em Belo Horizonte com a convicção de que a boa arquitetura não precisa gritar. Trabalhamos com rigor construtivo, materiais honestos e uma compreensão profunda de como as pessoas habitam os espaços.</p>
+        <p>Nossa prática percorre escalas diferentes — da residência particular ao espaço corporativo — sem abrir mão da mesma exigência projetual. Cada projeto começa pela escuta: do cliente, do lugar, da luz.</p>
+        <p>Acreditamos que o espaço bem resolvido é silencioso. Ele não chama atenção para si — ele amplia a vida de quem o ocupa.</p>
+        
+        <div class="architect-info">
+          <h4>Marina Guimarães, Arquiteta</h4>
+          <span>CAU/BR A12345-6 — Belo Horizonte, Brasil</span>
+        </div>
+      </div>
+      <div class="gsap-reveal-img">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80" style="width:100%; height:620px; object-fit:cover;" alt="Manifesto Arquitetura">
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 004 — CONTATO -->
+  <section id="contato" style="border-top: 1px solid var(--border-color);">
+    <span class="section-tag">004 — CONTATO</span>
+    <div class="contact-grid" style="margin-top:2rem;">
+      <div class="contact-info">
+        <h2 style="font-size:2.5rem; font-weight:300; margin-bottom:2rem;">Vamos conversar sobre seu projeto.</h2>
+        
+        <label>Endereço</label>
+        <p>Rua Grão Mogol, 1100<br>Sion, Belo Horizonte — BH</p>
+        
+        <label>WhatsApp</label>
+        <p><a href="https://wa.me/5531985710325" target="_blank" class="contact-link">+55 31 98571-0325</a></p>
+        
+        <label>E-mail Direto</label>
+        <p><a href="mailto:balloarquitetura@gmail.com" class="contact-link">balloarquitetura@gmail.com</a></p>
+        
+        <label>Instagram</label>
+        <p><a href="https://instagram.com/balloarquitetura" target="_blank" class="contact-link">@balloarquitetura</a></p>
+
+        <a href="https://wa.me/5531985710325" target="_blank" class="btn-wpp">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.296-.883-.726-1.479-1.623-1.652-1.92-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.13.571-.071 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Conversar no WhatsApp
+        </a>
+      </div>
+
+      <!-- FORMULÁRIO COM LINK DO FORMSPREE -->
+      <form action="https://formspree.io/f/SEU_CODIGO_AQUI" method="POST">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" name="name" placeholder="Seu nome completo" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" name="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea name="message" rows="4" placeholder="Conte sobre seu projeto..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Enviar Mensagem por E-mail</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-col"><span class="footer-logo">BALLO ARQUITETURA</span></div>
+    <div class="footer-col">
+      <a href="https://linkedin.com" target="_blank" class="footer-social-link">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-4 2.239-4 5v14c0 2.761 1.239 5 4 5h14c2.762 0 4-2.239 4-5v-14c0-2.761-1.238-5-4-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg> LinkedIn
+      </a>
+    </div>
+    <div class="footer-col">
+      <a href="https://instagram.com/balloarquitetura" target="_blank" class="footer-social-link">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram
+      </a>
+    </div>
+    <div class="footer-col">
+      <a href="https://wa.me/5531985710325" target="_blank" class="footer-social-link">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.296-.883-.726-1.479-1.623-1.652-1.92-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.13.571-.071 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg> WhatsApp
+      </a>
+    </div>
+  </footer>
+
+  <!-- MODAL DE PROJETO -->
+  <div id="project-modal">
+    <div class="p-modal-header">
+      <button class="p-modal-close" onclick="closeProjectModal()">✕ Fechar</button>
+      <div id="pm-header-title" style="font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;"></div>
+      <div id="pm-header-category" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;"></div>
+    </div>
+
+    <div class="p-modal-container">
+      <div class="p-modal-title-grid">
+        <h1 class="p-modal-title" id="pm-title"></h1>
+        <p class="p-modal-desc" id="pm-desc"></p>
+      </div>
+
+      <div class="p-modal-meta">
+        <div class="meta-item"><label>Localização</label><span id="pm-location"></span></div>
+        <div class="meta-item"><label>Área Total</label><span id="pm-area"></span></div>
+        <div class="meta-item"><label>Conclusão</label><span id="pm-year"></span></div>
+        <div class="meta-item"><label>Fotografia</label><span id="pm-photo"></span></div>
+      </div>
+
+      <div class="p-modal-gallery" id="pm-gallery"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE LOGIN -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="login-card">
+      <h3>Acesso Restrito</h3>
+      
+      <div class="auth-error-toast" id="login-error-msg">
+        Credenciais inválidas. Verifique seu e-mail e senha.
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label style="color:#aaa;">E-mail</label>
+          <input type="email" id="login-email" style="color:#fff; border-color:#333;" required placeholder="nome@exemplo.com">
+        </div>
+        <div class="form-group">
+          <label style="color:#aaa;">Senha</label>
+          <input type="password" id="login-pass" style="color:#fff; border-color:#333;" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-submit" style="width:100%; margin-top:1rem;">Entrar no Painel</button>
+        <button type="button" onclick="closeLogin()" style="background:none; border:none; color:#666; width:100%; margin-top:1rem; cursor:pointer;">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAINEL CMS -->
+  <div id="admin-panel">
+    <div class="admin-header">
+      <div class="logo">PAINEL BALLO</div>
+      <div>
+        <button onclick="showAdminView('list')" class="action-btn">Listar Projetos</button>
+        <button onclick="resetAndShowNewForm()" class="action-btn" style="color:#fff;">+ Novo Projeto</button>
+        <button onclick="logoutAdmin()" class="action-btn" style="color:#ff5555; margin-left:2rem;">Sair</button>
+      </div>
+    </div>
+
+    <div class="admin-container">
+      <div id="view-list">
+        <div class="stats-grid">
+          <div class="stat-card"><h4>Total de Projetos</h4><span id="stat-total">0</span></div>
+          <div class="stat-card"><h4>Publicados</h4><span id="stat-published">0</span></div>
+          <div class="stat-card"><h4>Rascunhos</h4><span id="stat-drafts">0</span></div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Foto Principal</th>
+                <th>Projeto</th>
+                <th>Categoria</th>
+                <th>Ano</th>
+                <th>Status</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="view-new" style="display:none; max-width: 700px; margin: 0 auto;">
+        <h2 id="form-title-heading" style="font-size:2rem; font-weight:300; margin-bottom:2.5rem;">Cadastrar Projeto</h2>
+        
+        <form id="project-form">
+          <input type="hidden" id="edit-project-id" value="">
+
+          <div class="form-group">
+            <label style="color:#aaa;">Título do Projeto</label>
+            <input type="text" id="np-title" style="color:#fff; border-color:#333;" placeholder="Ex: Estúdio Pinheiros" required>
+          </div>
+          
+          <div class="form-group">
+            <label style="color:#aaa;">Categoria</label>
+            <input type="text" id="np-category" style="color:#fff; border-color:#333;" placeholder="Residencial, Interiores, Comercial..." required>
+          </div>
+
+          <div class="form-group">
+            <label style="color:#aaa;">Localização</label>
+            <input type="text" id="np-location" style="color:#fff; border-color:#333;" placeholder="Ex: São Paulo, SP" required>
+          </div>
+
+          <div class="form-group">
+            <label style="color:#aaa;">Área Total</label>
+            <input type="text" id="np-area" style="color:#fff; border-color:#333;" placeholder="Ex: 120 m²" required>
+          </div>
+
+          <div class="form-group">
+            <label style="color:#aaa;">Fotografia</label>
+            <input type="text" id="np-photo" style="color:#fff; border-color:#333;" placeholder="Ex: Haruo Mikami" required>
+          </div>
+
+          <div class="form-group">
+            <label style="color:#aaa;">Descrição do Conceito</label>
+            <textarea id="np-desc" rows="3" style="color:#fff; border-color:#333;" placeholder="Descreva o projeto..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label style="color:#aaa;">Foto de Capa (Selecione o arquivo .jpg/.png)</label>
+            <div class="file-upload-box">
+              <label for="np-file-main" class="btn-file-select">Escolher Foto do Computador</label>
+              <input type="file" id="np-file-main" accept="image/*" onchange="convertMainFile(this)">
+              <p id="status-upload-main" style="font-size:0.75rem; color:#888; margin-top:0.8rem;">Nenhum arquivo selecionado</p>
+            </div>
+            <input type="hidden" id="np-image" required>
+          </div>
+
+          <div class="form-group">
+            <label style="color:#aaa;">Fotos Adicionais da Galeria</label>
+            <div class="file-upload-box">
+              <label for="np-file-gallery" class="btn-file-select">Escolher Várias Fotos</label>
+              <input type="file" id="np-file-gallery" accept="image/*" multiple onchange="convertGalleryFiles(this)">
+              <p id="status-upload-gallery" style="font-size:0.75rem; color:#888; margin-top:0.8rem;">Nenhum arquivo selecionado</p>
+            </div>
+            <input type="hidden" id="np-gallery">
+          </div>
+
+          <button type="submit" id="form-submit-btn" class="btn-submit" style="background:#fff; color:#000; margin-top:1rem;">Publicar no Site</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
