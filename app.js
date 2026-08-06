@@ -29,43 +29,79 @@ let isAuthenticated = false;
 const TARGET_EMAIL = "marinaags2016@gmail.com";
 const TARGET_PASS = "43305408@gaS";
 
-// CONVERTE FOTO DE CAPA LOCAL
-function convertMainFile(inputElement) {
+// OTIMIZADOR DE IMAGEM HD (MANTÉM QUALIDADE DE ARQUITETURA E CABE NO PLANO GRATUITO)
+function compressForFirestore(file, maxWidth = 1920, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (e) => {
+      const img = new Image();
+      img.src = e.target.result;
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+
+        // Mantém a proporção e preserva alta resolução
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Exporta em WebP com alta fidelidade de detalhes e texto ultra leve
+        resolve(canvas.toDataURL('image/webp', quality));
+      };
+      img.onerror = (err) => reject(err);
+    };
+    reader.onerror = (err) => reject(err);
+  });
+}
+
+// CONVERTE FOTO DE CAPA LOCAL (COM COMPRESSÃO AUTOMÁTICA EM HD)
+async function convertMainFile(inputElement) {
   const file = inputElement.files[0];
   const statusText = document.getElementById('status-upload-main');
   if (!file) return;
 
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    document.getElementById('np-image').value = e.target.result;
-    statusText.innerText = `✓ Foto "${file.name}" carregada com sucesso!`;
+  statusText.innerText = "⏳ Processando foto de capa em HD...";
+  statusText.style.color = "#ffaa00";
+
+  try {
+    const base64Opt = await compressForFirestore(file);
+    document.getElementById('np-image').value = base64Opt;
+    statusText.innerText = `✓ Foto "${file.name}" otimizada com sucesso!`;
     statusText.style.color = "#00ff66";
-  };
-  reader.readAsDataURL(file);
+  } catch (err) {
+    statusText.innerText = "❌ Erro ao ler o arquivo.";
+    statusText.style.color = "#ff5555";
+  }
 }
 
-// CONVERTE MÚLTIPLAS FOTOS DA GALERIA LOCAL
-function convertGalleryFiles(inputElement) {
-  const files = inputElement.files;
+// CONVERTE MÚLTIPLAS FOTOS DA GALERIA LOCAL (COM COMPRESSÃO AUTOMÁTICA EM HD)
+async function convertGalleryFiles(inputElement) {
+  const files = Array.from(inputElement.files);
   const statusText = document.getElementById('status-upload-gallery');
   if (!files.length) return;
 
-  let galleryArray = [];
-  let loadedCount = 0;
+  statusText.innerText = `⏳ Otimizando ${files.length} fotos em HD para o banco...`;
+  statusText.style.color = "#ffaa00";
 
-  for (let i = 0; i < files.length; i++) {
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      galleryArray.push(e.target.result);
-      loadedCount++;
-
-      if (loadedCount === files.length) {
-        document.getElementById('np-gallery').value = galleryArray.join('|||');
-        statusText.innerText = `✓ ${files.length} fotos da galeria carregadas com sucesso!`;
-        statusText.style.color = "#00ff66";
-      }
-    };
-    reader.readAsDataURL(files[i]);
+  try {
+    const compressedImages = await Promise.all(
+      files.map(file => compressForFirestore(file))
+    );
+    document.getElementById('np-gallery').value = compressedImages.join('|||');
+    statusText.innerText = `✓ ${files.length} fotos da galeria prontas para envio!`;
+    statusText.style.color = "#00ff66";
+  } catch (err) {
+    statusText.innerText = "❌ Erro ao processar as fotos da galeria.";
+    statusText.style.color = "#ff5555";
   }
 }
 
@@ -261,18 +297,26 @@ async function deleteProject(id) {
   }
 }
 
+// EVENTO DE SUBMISSÃO DO FORMULÁRIO COM GRAVAÇÃO TRATADA
 document.getElementById('project-form').addEventListener('submit', async function(e) {
   e.preventDefault();
   
+  const submitBtn = document.getElementById('form-submit-btn');
   const mainImgUrl = document.getElementById('np-image').value;
+
   if (!mainImgUrl) {
     alert("Por favor, selecione uma foto de capa para o projeto.");
     return;
   }
 
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Gravando no Banco...";
+
   const editId = document.getElementById('edit-project-id').value;
   const extraGalleryRaw = document.getElementById('np-gallery').value;
-  const extraGalleryUrls = extraGalleryRaw ? extraGalleryRaw.split('|||') : [];
+  const extraGalleryUrls = extraGalleryRaw 
+    ? extraGalleryRaw.split('|||').filter(url => url.trim() !== '') 
+    : [];
 
   const fullGallery = [mainImgUrl, ...extraGalleryUrls];
 
@@ -289,16 +333,27 @@ document.getElementById('project-form').addEventListener('submit', async functio
     gallery: fullGallery
   };
 
-  if (projectsCol) {
-    if (editId) {
-      await projectsCol.doc(editId).update(payload);
+  try {
+    if (projectsCol) {
+      if (editId) {
+        await projectsCol.doc(editId).update(payload);
+      } else {
+        await projectsCol.add(payload);
+      }
+      alert("🚀 Projeto salvo com sucesso!");
     } else {
-      await projectsCol.add(payload);
+      alert("⚠️ Erro: Conexão com o Firebase não foi inicializada.");
     }
-  }
 
-  showAdminView('list');
-  resetAndShowNewForm();
+    showAdminView('list');
+    resetAndShowNewForm();
+  } catch (error) {
+    console.error("Erro no Firestore:", error);
+    alert("❌ O conjunto de fotos ultrapassou o limite de 1MB do documento do Firestore. Tente enviar um lote ligeiramente menor de fotos por vez.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerText = editId ? "Salvar Alterações" : "Publicar no Site";
+  }
 });
 
 window.addEventListener('scroll', () => {
